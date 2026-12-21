@@ -21,6 +21,18 @@ An AI-powered Python tool that extracts structured data (text, tables, and key-v
 
 ---
 
+## 🗺️ How it works
+
+![How a document flows through OCR Text Extractor](docs/diagrams/pipeline.svg)
+
+1. **Input**: an image is read directly; a PDF is turned into one image per page with `pdf2image`.
+2. **Clean the image**: grayscale, Gaussian blur and Otsu thresholding make the text sharper for OCR.
+3. **Read the text**: Tesseract turns each image into text.
+4. **Understand it**: `langdetect` finds the language; regular expressions find headings, `key: value` pairs and table rows.
+5. **Export**: the pairs go to JSON, the table to Excel, and everything to a PDF report in `output/`.
+
+---
+
 ## 📦 Tech Stack
 
 - `Python`
@@ -41,15 +53,16 @@ git clone https://github.com/MaryemHadjWannes/ocr-text-extractor.git
 cd ocr-text-extractor
 ```
 
-Make sure you have Tesseract OCR installed on your system.
+Make sure you have Tesseract OCR installed on your system (and Poppler for PDFs).
 
-
+```bash
 # Create a virtual environment (optional)
 python3 -m venv venv
 source venv/bin/activate
 
 # Install dependencies
 pip install -r requirements.txt
+```
 
 
 ## 🧪 Usage
